@@ -608,8 +608,24 @@
      1085.8
     ],
     [
-     1647.4,
-     1085.88
+     1629.58,
+     1085.85
+    ],
+    [
+     1629.73,
+     943.08
+    ],
+    [
+     1633.13,
+     937.13
+    ],
+    [
+     1639.07,
+     933.74
+    ],
+    [
+     1647.56,
+     932.06
     ],
     [
      1647.57,
@@ -676,7 +692,35 @@
    "levels": [
     "B"
    ],
-   "_note": "owner 2026-10-25: no east side on level A (the drawing of the south-east corner): road 6 on A ends by the green ramp; on B it goes on up the east side"
+   "_note": "owner 2026-10-25: no east side on level A (the drawing of the south-east corner): road 6 on A ends by the green ramp; on B it goes on up the east side; owner 2026-12-09 (docs/routes/garage-owner-2026-12-09-road6-B.webp): its climb on the east side moved about 10 m west, beside the green ramp; at its top it goes on north (here) or turns west onto road 4 (b-road6-to-south-lane)"
+  },
+  {
+   "id": "b-road6-to-south-lane",
+   "kind": "entry",
+   "certain": true,
+   "oneway": true,
+   "levels": [
+    "B"
+   ],
+   "_note": "owner 2026-12-09 (docs/routes/garage-owner-2026-12-09-road6-B.webp): from the top of road 6's east climb, left onto road 4 (south-lane), level B",
+   "px": [
+    [
+     1629.73,
+     943.08
+    ],
+    [
+     1627.19,
+     934.57
+    ],
+    [
+     1622.11,
+     926.92
+    ],
+    [
+     1616.17,
+     922.66
+    ]
+   ]
   },
   {
    "id": "p13-exit",
@@ -1711,7 +1755,6 @@
    "what_ar": "في الركن الشمالي الغربي الطريق متصل: النازل من مدخل سلطانة يكمل جنوباً مباشرة دون انعطاف شرقاً ثم غرباً."
   }
  ],
- "extra_lanes_file": "docs/routes/garage-qurban-2026-10-23.json",
  "extra_entrances": [
   {
    "id": "qurban",
@@ -1719,6 +1762,13 @@
    "level": "A",
    "at": "start",
    "_note": "owner 2026-10-23: the Qurban entrance joins level A only; the street point is the start of the road (its south end)"
+  },
+  {
+   "id": "quba",
+   "lane": "quba-road-in-A",
+   "level": "A",
+   "at": "start",
+   "_note": "owner 2026-12-09: the Quba entrance joins level A only (not B); the street point is the start of the ramp in OpenStreetMap, on the street east of the Quba point"
   }
  ],
  "extra_exits": [
@@ -1727,6 +1777,12 @@
    "lane": "qurban-road-out-A",
    "level": "A",
    "_note": "owner 2026-10-23: the way out to the south on level A (lane 44 joins lane 36)"
+  },
+  {
+   "id": "quba",
+   "lane": "quba-road-out-A",
+   "level": "A",
+   "_note": "owner 2026-12-09: Quba is a way out too, on level A: from the end of road 15 south to the street by the Quba point"
   }
  ],
  "turnarounds": [
@@ -1736,5 +1792,9 @@
    "entrance": "omar",
    "_note": "owner 2026-10-25: the circle at the Omar entrance is not a roundabout but an open area to turn in: a car out by the Omar exit can turn there and come straight back in by the Omar entrance (level B, above ground)"
   }
+ ],
+ "extra_lanes_files": [
+  "docs/routes/garage-qurban-2026-10-23.json",
+  "docs/routes/garage-quba-2026-12-09.json"
  ]
 }

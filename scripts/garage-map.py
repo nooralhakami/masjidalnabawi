@@ -61,7 +61,8 @@ for lot in g['lots']:
 
 # The roads: blue in, red out, orange either way, cyan links, green down, yellow up, purple level A only.
 COL = {'entry': '#1e6fd9', 'exit': '#d62828', 'shared': '#f08c00', 'link': '#00a5c8', 'ramp_up': '#d9b400', 'ramp_down': '#2b8a3e'}
-colour = lambda l: '#9b5de5' if l.get('levels') == ['A'] else COL[l['kind']]
+# Purple: the level-A-only links. A way in or out on level A only (Quba, owner 2026-12-09) keeps blue or red.
+colour = lambda l: '#9b5de5' if l.get('levels') == ['A'] and l['kind'] not in ('entry', 'exit') else COL[l['kind']]
 DRAFT = 'docs/routes/garage-qurban-draft-2026-10-23.json'
 draft_ids = {l['id'] for l in json.load(open(DRAFT))['lanes']} if os.path.exists(DRAFT) else set()
 data_lane = {l['id']: l for l in g['lanes']}
@@ -70,9 +71,14 @@ lanes = [(l, [P(*m(a, b)) for a, b in l['path']]) for l in g['lanes'] if l['id']
 # green ramp on level A, owner 2026-10-25: its east part is on level B only).
 PART_OF = {'outer-south-east': 'outer-south'}
 # The turn-round at the Omar entrance (owner, 2026-10-25) is drawn without a number, for the same reason.
-numbered = [x for x in lanes if x[0]['id'] not in PART_OF and not x[0].get('turn')]
+# Roads added after the Qurban draft (owner, 2026-12-09) are numbered after it, so no number changes.
+LATER = ['b-road6-to-south-lane', 'quba-road-in-A', 'quba-road-out-A']
+numbered = [x for x in lanes if x[0]['id'] not in PART_OF and x[0]['id'] not in LATER and not x[0].get('turn')]
 num = {l['id']: n for n, (l, _) in enumerate(numbered, 1)}
 num.update({k: num[v] for k, v in PART_OF.items()})
+n_drafts = len(json.load(open(DRAFT))['lanes']) if os.path.exists(DRAFT) else 0
+later = [x for i in LATER for x in lanes if x[0]['id'] == i]
+num.update({l['id']: n for n, (l, _) in enumerate(later, len(numbered) + n_drafts + 1)})
 for l, pts in lanes:
     if on_level(l.get('levels'), l['kind']):
         d.line(pts, fill=colour(l), width=7)
@@ -188,5 +194,7 @@ open('docs/routes/garage-map-legend.md', 'w').write(
     'ثلاث صور بالأرقام نفسها: `garage-map.png` (الدوران معاً)، و`garage-map-A.png` (الدور العلوي A)، و`garage-map-B.png` (الدور السفلي B). تُولَّد كلها بـ`python3 scripts/garage-maps.py`. الطلعة الصفراء والنزلة الخضراء تظهران في الدورين لأنهما تصلان بينهما.\n\n'
     '| الرقم | الطريق في البيانات | نوعه |\n|---|---|---|\n' + '\n'.join(rows) + '\n'
     + ('\n## مدخل قربان (أرقام المسودة نفسها): الخط المتصل في حساب المسارات، والمنقط مسودة لم تدخل بعد\n\n| الرقم | الطريق في المسودة | نوعه |\n|---|---|---|\n' + '\n'.join(drows) + '\n' if drows else '')
+    + ('\n## مدخل قباء وتعديل الطريق 6 (قرار المالك، 2026-12-09): بعد أرقام قربان حتى لا يتغير رقم\n\n| الرقم | الطريق في البيانات | نوعه |\n|---|---|---|\n'
+       + '\n'.join(f"| {num[l['id']]} | `{l['id']}` | {KIND[l['kind']]}{' · الدور A فقط' if l.get('levels') == ['A'] else ' · B فقط' if l.get('levels') == ['B'] else ''} |" for l, _ in later) + '\n' if later else '')
 )
 print(f'{len(numbered)} roads + {len(drafts)} drafts → docs/routes/garage-map.png ({W}×{H}) and docs/routes/garage-map-legend.md')

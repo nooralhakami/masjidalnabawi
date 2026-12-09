@@ -148,9 +148,9 @@ for t in d.get('turnarounds', []):
     print(f"turn-round {t['id']}: {float(np.hypot(*(b - a))):.1f} m from the exit road's end to the entrance road")
     turns.append({'id': t['id'], 'kind': 'link', 'certain': True, 'oneway': True, 'levels': ['B'], 'turn': t['entrance'], 'path': [ll(a), ll(b)]})
 
-# Lanes already in lat/lng (scripts/qurban-lanes.py: the Qurban entrance, owner 2026-10-23), their
-# entrance and exit (level A only).
-extra = json.load(open(d['extra_lanes_file']))['lanes'] if d.get('extra_lanes_file') else []
+# Lanes already in lat/lng (scripts/qurban-lanes.py: the Qurban entrance, owner 2026-10-23;
+# scripts/quba-lanes.py: the Quba entrance, owner 2026-12-09), their entrances and exits (level A only).
+extra = [l for f in d.get('extra_lanes_files', []) for l in json.load(open(f))['lanes']]
 for e in d.get('extra_entrances', []):
     lane = next(l for l in extra if l['id'] == e['lane'])
     entrances.append({'id': e['id'], 'lane': e['lane'], 'level': e['level'], 'street': lane['path'][0] if e.get('at') == 'start' else lane['path'][-1]})
