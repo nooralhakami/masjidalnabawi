@@ -22,10 +22,10 @@ export interface RouteSummary {
     meters: number;
     lot?: number;
     walkMeters: number;
-    entrance?: 'omar' | 'sultana' | 'qurban';
+    entrance?: 'omar' | 'sultana' | 'qurban' | 'quba';
     unsure?: boolean;
     level?: 'A' | 'B';
-    exit?: 'omar' | 'sultana' | 'qurban';
+    exit?: 'omar' | 'sultana' | 'qurban' | 'quba';
     carPark?: boolean;
   };
   /** Every route offered (the chosen one included), and which one is chosen. */

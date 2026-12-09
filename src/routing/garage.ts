@@ -24,12 +24,16 @@ import { fromM, toM, type XY } from './walk';
  *  - Lots 12 and 13 are on level B only (owner, 2026-10-25); a way asked for on A goes to B.
  *  - Level A has no east side (owner, 2026-10-25): road 6 ends by the south-east green ramp and turns into
  *    it; in from Qurban, a car climbs beside that ramp and turns west onto the road above lots 1-4.
+ *  - On level B, road 6 climbs the east side beside that green ramp; at the top it turns west onto the
+ *    road above lots 1-4 or goes on north (owner, 2026-12-09).
+ *  - Quba is a way in and a way out on level A only (owner, 2026-12-09), along its ramps in
+ *    OpenStreetMap: in to road 6's west end, out from the end of the west exit road (road 15).
  *  - Each of the 13 lots (on both levels) is entered right after its first facility and left by its
  *    own exit (the arrows in the drawing). A route ends at the lot's entrance and the way out starts
  *    at its exit (owner, 2026-10-13): the visitor parks where they like inside.
  */
 
-export type EntranceId = 'omar' | 'sultana' | 'qurban';
+export type EntranceId = 'omar' | 'sultana' | 'qurban' | 'quba';
 export type Level = 'A' | 'B';
 type LaneKind = 'entry' | 'exit' | 'link' | 'shared' | 'ramp_up' | 'ramp_down';
 interface Lane {
